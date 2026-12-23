@@ -120,7 +120,7 @@ async function loadProducts(){
  const status=document.getElementById("catalogStatus");
  if(SUPABASE_URL.startsWith("PEGA_")||SUPABASE_KEY.startsWith("PEGA_")){products=sampleProducts.map(p=>({...p,nombre:p.name}));status.textContent="Vista de demostración: falta configurar la conexión.";renderProducts();return;}
  try{
-  const res=await fetch(`${SUPABASE_URL}/rest/v1/productos?select=id,nombre,descripcion,precio_usd,categoria,imagen_url,disponible&disponible=eq.true&order=created_at.desc`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/productos?select=id,nombre,descripcion,precio_usd,categoria,imagen_url,disponible&disponible=eq.true&order=created_at.desc`,{headers:{apikey:SUPABASE_KEY}});
   if(!res.ok)throw new Error("No se pudo cargar el catálogo");
   products=await res.json();status.textContent=products.length?`${products.length} productos disponibles`:"Todavía no hay productos publicados.";
   renderProducts();
