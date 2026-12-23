@@ -124,7 +124,7 @@ async function loadProducts(){
   if(!res.ok)throw new Error("Error "+res.status+": "+await res.text());
   products=await res.json();status.textContent=products.length?`${products.length} productos disponibles`:"Todavía no hay productos publicados.";
   renderProducts();
- }catch(err){products=[];status.textContent="No se pudo conectar. Revisa la configuración.";renderProducts();}
+ }catch(err){products=[];status.textContent="ERROR: "+err.message;renderProducts();}
 }
 document.getElementById("products").addEventListener("click",e=>{const id=Number(e.target.dataset.add);if(!id)return;const p=products.find(x=>Number(x.id)===id);if(!p)return;const old=cart.find(x=>Number(x.id)===id);if(old)old.qty++;else cart.push({...p,qty:1});renderCart()});
 document.getElementById("cartItems").addEventListener("click",e=>{const id=Number(e.target.dataset.remove);if(!id)return;const item=cart.find(x=>Number(x.id)===id);if(item.qty>1)item.qty--;else cart=cart.filter(x=>Number(x.id)!==id);renderCart()});
