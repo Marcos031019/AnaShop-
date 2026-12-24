@@ -107,7 +107,7 @@ const money=n=>"$"+Number(n).toFixed(2);
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderProducts(){
  const term=document.getElementById("search").value.trim().toLowerCase();
- const list=products.filter(p=>(activeCategory==="Todos"||p.categoria===activeCategory)&&(`${p.nombre} ${p.categoria} ${p.descripcion||""}`).toLowerCase().includes(term));
+ const list=products.filter(p=>(activeCategory==="Todos"||(p.categoria||"").trim().toLowerCase()===activeCategory.trim().toLowerCase())&&(`${p.nombre} ${p.categoria} ${p.descripcion||""}`).toLowerCase().includes(term));
  document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.imagen_url?`<img src="${safe(p.imagen_url)}" alt="${safe(p.nombre)}" loading="lazy">`:'<span class="placeholder">A.</span>'}</div><div class="info"><div class="badge">${safe(p.categoria)}</div><div class="name">${safe(p.nombre)}</div><div class="desc">${safe(p.descripcion||"")}</div><div class="price-row"><span class="price">${money(p.precio_usd)}</span><button class="add" type="button" data-add="${Number(p.id)}">Añadir +</button></div></div></article>`).join(""):'<p class="empty">No hay productos en esta categoría todavía.</p>';
 }
 function renderCart(){
