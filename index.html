@@ -122,7 +122,9 @@ async function loadProducts(){
  try{
   const res=await fetch(`${SUPABASE_URL}/rest/v1/productos?select=id,nombre,descripcion,precio_usd,categoria,imagen_url,disponible&disponible=eq.true&order=created_at.desc`,{headers:{apikey:SUPABASE_KEY}});
   if(!res.ok)throw new Error("Error "+res.status+": "+await res.text());
-  products=await res.json();status.textContent=products.length?`${products.length} productos disponibles`:"Todavía no hay productos publicados.";
+  products=await res.json();
+  console.log("IMÁGENES RECIBIDAS:",products.map(p=>({nombre:p.nombre,imagen:p.imagen_url})));
+  status.textContent=products.length?`${products.length} productos disponibles`:"Todavía no hay productos publicados.";
   renderProducts();
  }catch(err){products=[];status.textContent="ERROR: "+err.message;renderProducts();}
 }
